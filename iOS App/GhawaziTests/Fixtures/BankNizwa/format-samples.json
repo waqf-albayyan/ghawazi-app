@@ -1,0 +1,20 @@
+{
+  "bankId": "bank-nizwa",
+  "synthetic": true,
+  "note": "Invented Arabic card debit with a yearless date and a merchant in place of the account number.",
+  "samples": [
+    {
+      "name": "arabic-debit-merchant-without-account",
+      "type": "debit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم خصم ر.ع 9.408 من حسابك رقم متجر قوس ورقي في 18-Oct , 16:41:59. الرصيد المتوفر هو 57.342 ر.ع.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 9408,
+        "currency": "OMR",
+        "merchant": "متجر قوس ورقي",
+        "balanceMinor": 57342
+      }
+    }
+  ]
+}

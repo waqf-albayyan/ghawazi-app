@@ -1,0 +1,6 @@
+{
+  "images" : [
+    { "idiom" : "universal", "filename" : "icon_180.png" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

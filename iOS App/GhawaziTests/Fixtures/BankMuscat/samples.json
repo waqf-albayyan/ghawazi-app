@@ -1,0 +1,45 @@
+{
+  "bankId": "bank-muscat",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.3-alpha scaffold. These are NOT real Bank Muscat messages — they are invented to exercise BankMuscatTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-card-purchase",
+      "type": "debit",
+      "senderId": "BankMuscat",
+      "raw": "Bank Muscat: Your account XXXXXX1234 has been debited OMR 25.500 at LULU HYPERMARKET on 18/06/2026 13:45. Avl Bal OMR 1,234.560",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 25500,
+        "currency": "OMR",
+        "accountRef": "1234",
+        "merchant": "LULU HYPERMARKET",
+        "balanceMinor": 1234560
+      }
+    },
+    {
+      "name": "credit-salary",
+      "type": "credit",
+      "senderId": "BankMuscat",
+      "raw": "Bank Muscat: Your account XXXXXX1234 has been credited OMR 1,500.000 from ACME PAYROLL on 25/06/2026 09:00. Avl Bal OMR 2,734.560",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 1500000,
+        "currency": "OMR",
+        "accountRef": "1234",
+        "merchant": "ACME PAYROLL",
+        "balanceMinor": 2734560
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "BankMuscat",
+      "raw": "Bank Muscat: Available balance for account XXXXXX1234 is OMR 1,234.560 on 18/06/2026 13:45",
+      "expect": {
+        "accountRef": "1234",
+        "balanceMinor": 1234560
+      }
+    }
+  ]
+}

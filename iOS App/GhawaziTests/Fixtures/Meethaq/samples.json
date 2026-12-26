@@ -1,0 +1,45 @@
+{
+  "bankId": "meethaq",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.4-alpha scaffold. These are NOT real Meethaq messages — they are invented to exercise MeethaqTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-card-purchase",
+      "type": "debit",
+      "senderId": "Meethaq",
+      "raw": "Meethaq: OMR 8.250 debited from acct 9012 at TALABAT on 2026/06/18 19:30. Bal: OMR 540.000",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 8250,
+        "currency": "OMR",
+        "accountRef": "9012",
+        "merchant": "TALABAT",
+        "balanceMinor": 540000
+      }
+    },
+    {
+      "name": "credit-salary",
+      "type": "credit",
+      "senderId": "Meethaq",
+      "raw": "Meethaq: OMR 300.000 credited to acct 9012 from SALARY on 2026/06/20 08:00. Bal: OMR 840.000",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 300000,
+        "currency": "OMR",
+        "accountRef": "9012",
+        "merchant": "SALARY",
+        "balanceMinor": 840000
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "Meethaq",
+      "raw": "Meethaq: acct 9012 balance OMR 540.000 on 2026/06/18 19:30",
+      "expect": {
+        "accountRef": "9012",
+        "balanceMinor": 540000
+      }
+    }
+  ]
+}

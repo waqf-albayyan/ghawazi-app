@@ -1,0 +1,20 @@
+{
+  "bankId": "alizz",
+  "synthetic": true,
+  "note": "Invented English account debit with a masked account and an integer zero balance.",
+  "samples": [
+    {
+      "name": "english-debit-account",
+      "type": "debit",
+      "senderId": "Alizz Bank",
+      "raw": "OMR 3.482 has been debited from your account 7019********5826 on 2024-10-23 18:46:05. Your available balance is OMR 0.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 3482,
+        "currency": "OMR",
+        "accountRef": "5826",
+        "balanceMinor": 0
+      }
+    }
+  ]
+}

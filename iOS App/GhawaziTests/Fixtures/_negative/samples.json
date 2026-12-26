@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "note": "LP-5 — messages that must NEVER become a reviewable transaction: L4 (SalvageLayer)'s contract is 'nil only when neither amount nor direction was recovered', and this is the guard against flooding the review queue with OTPs, delivery notifications, appointment reminders, and marketing copy that carry no money movement at all. Not real bank messages — invented negative cases. Loaded by LayeredParserL3L4Tests.swift.",
+  "samples": [
+    {
+      "name": "otp-code",
+      "raw": "Your OTP is 483920. Do not share it with anyone."
+    },
+    {
+      "name": "delivery-notification",
+      "raw": "Your package will be delivered tomorrow between 2-4 PM. Track: XYZ123456789"
+    },
+    {
+      "name": "appointment-reminder",
+      "raw": "Reminder: your appointment is scheduled for 10:00 AM tomorrow at Ghawazi Clinic."
+    },
+    {
+      "name": "marketing-cashback-promo",
+      "raw": "Get 20% cashback on all purchases this weekend! Terms apply."
+    },
+    {
+      "name": "branch-marketing-footer",
+      "raw": "Thank you for banking with us. Visit our nearest branch for more offers."
+    },
+    {
+      "name": "arabic-otp-code",
+      "raw": "رمز التحقق الخاص بك هو 4839. لا تشاركه مع أي شخص."
+    }
+  ]
+}

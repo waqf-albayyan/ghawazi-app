@@ -1,0 +1,20 @@
+{
+  "bankId": "bank-muscat",
+  "synthetic": true,
+  "note": "Invented multiline card email for a foreign-country purchase in OMR.",
+  "samples": [
+    {
+      "name": "email-debit-card",
+      "type": "debit",
+      "senderId": "Noreply@bankmuscat.com",
+      "raw": "Hello,\n\nDebit card number 1840**** ****6985 has been used.\nAccount number: 6312**** ****4387\nDescription: CEDAR COMET GALLERY\nAmount: OMR 19.803\nDate/Time: 27 Sep 2024 17:54\nTransaction Country: Japan\n\nKind regards,\nCard Desk",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 19803,
+        "currency": "OMR",
+        "accountRef": "4387",
+        "merchant": "CEDAR COMET GALLERY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "bankId": "bank-muscat",
+  "synthetic": true,
+  "note": "Invented Arabic card debit and internal transfer, plus a shared English card format.",
+  "samples": [
+    {
+      "name": "arabic-debit-card",
+      "type": "debit",
+      "senderId": "bank muscat",
+      "raw": "تم خصم 4.273 OMR من حسابك رقم 6284XXXX9752 عبر بطاقة الخصم المباشر في مكتبة الغيمة الورقية بتاريخ 20240519. رصيدك الحالي هو 58.942 OMR.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 4273,
+        "currency": "OMR",
+        "accountRef": "9752",
+        "merchant": "مكتبة الغيمة الورقية",
+        "balanceMinor": 58942
+      }
+    },
+    {
+      "name": "english-card-used-for",
+      "type": "debit",
+      "senderId": "bank muscat",
+      "raw": "Card of a/c 9187XXXX7345 used for OMR 6.432 at RAINLANTERN BOOKS on 21 Aug 2024 17:42. Avl Bal OMR 83.519.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 6432,
+        "currency": "OMR",
+        "accountRef": "7345",
+        "merchant": "RAINLANTERN BOOKS",
+        "balanceMinor": 83519
+      }
+    },
+    {
+      "name": "arabic-internal-transfer",
+      "type": "debit",
+      "senderId": "مسقط",
+      "raw": "تم خصم OMR 46.819 من حسابك XXXX9543 وإيداعه في حسابك XXXX2658 في 2024/04/11 16:29:07.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 46819,
+        "currency": "OMR",
+        "accountRef": "9543"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Local signing, configuration and private data
+.env
+.env.*
+*.xcconfig
+*.mobileprovision
+*.p8
+*.p12
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db
+*.csv
+*.ofx
+*.qif
+*.xcarchive
+*.ipa
+*.xcresult
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+.build/
+build/
+.DS_Store
+__pycache__/
+
+# Generated from the XcodeGen spec
+iOS App/Ghawazi/Info.plist
+iOS App/GhawaziWidgets/Info.plist

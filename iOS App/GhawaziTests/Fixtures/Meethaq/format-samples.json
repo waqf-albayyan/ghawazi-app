@@ -1,0 +1,79 @@
+{
+  "bankId": "meethaq",
+  "synthetic": true,
+  "note": "Invented examples of a shared card format, English credits and reversal, and an Arabic deposit.",
+  "samples": [
+    {
+      "name": "english-card-used-for",
+      "type": "debit",
+      "senderId": "Meethaq",
+      "raw": "Card of a/c 8926XXXX6149 used for OMR 8.624 at COPPER ORBIT GAMES on 13/09/2024 14:18:49. Avl Bal OMR 112.765.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 8624,
+        "currency": "OMR",
+        "accountRef": "6149",
+        "merchant": "COPPER ORBIT GAMES",
+        "balanceMinor": 112765
+      }
+    },
+    {
+      "name": "english-credit-source",
+      "type": "credit",
+      "senderId": "Meethaq",
+      "raw": "OMR 194.286 has been credited to a/c XXXX8723 by Blue Thimble Studio on 24/10/2024 11:52:03. New Available Balance is OMR 510.438.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 194286,
+        "currency": "OMR",
+        "accountRef": "8723",
+        "merchant": "Blue Thimble Studio",
+        "balanceMinor": 510438,
+        "status": "posted"
+      }
+    },
+    {
+      "name": "english-credit-cdm",
+      "type": "credit",
+      "senderId": "Meethaq",
+      "raw": "OMR 273.641 has been credited to a/c XXXX1769 from Willow Quill CDM on 18/11/2024 15:35:07. New Available Balance is OMR 684.725.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 273641,
+        "currency": "OMR",
+        "accountRef": "1769",
+        "merchant": "Willow Quill CDM",
+        "balanceMinor": 684725,
+        "status": "posted"
+      }
+    },
+    {
+      "name": "english-reversal",
+      "type": "reversed",
+      "senderId": "Meethaq",
+      "raw": "Card purchase of OMR 23.857 has been reversed and credited to a/c XXXX5642 on 29/07/2024 19:34:12. New Available Balance is OMR 106.275.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 23857,
+        "currency": "OMR",
+        "accountRef": "5642",
+        "balanceMinor": 106275,
+        "status": "reversed"
+      }
+    },
+    {
+      "name": "arabic-deposit-branch",
+      "type": "credit",
+      "senderId": "Meethaq",
+      "raw": "تم إيداع 26.591 ر.ع في حسابك رقم XXXX7964بتاريخ 2024/12/17 10:49:38 عبر الفرع. رصيدك الحالي في الحساب هو 130.436 ر.ع.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 26591,
+        "currency": "OMR",
+        "accountRef": "7964",
+        "balanceMinor": 130436,
+        "status": "posted"
+      }
+    }
+  ]
+}

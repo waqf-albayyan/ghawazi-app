@@ -1,0 +1,45 @@
+{
+  "bankId": "thawani",
+  "synthetic": true,
+  "note": "Invented Arabic and English Mojab purchases and a declined USD attempt.",
+  "samples": [
+    {
+      "name": "arabic-mojab-purchase",
+      "type": "debit",
+      "senderId": "ثواني",
+      "raw": "تم استخدام بطاقة موجب رقم XXXX6483 لدفع مبلغ 34.169 OMR إلى متجر ريشة الغد بتاريخ 14/07/2024. الرصيد المتاح لديك هو 150.784 OMR.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 34169,
+        "currency": "OMR",
+        "accountRef": "6483",
+        "merchant": "متجر ريشة الغد",
+        "balanceMinor": 150784,
+        "status": "posted"
+      }
+    },
+    {
+      "name": "english-mojab-purchase",
+      "type": "debit",
+      "senderId": "Thawani",
+      "raw": "Mojab Card XXXX9706 used successfully for 28.631 OMR for an in-app purchase on 26/08/2024. Your available balance is 92.475 OMR.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 28631,
+        "currency": "OMR",
+        "accountRef": "9706",
+        "balanceMinor": 92475,
+        "status": "posted"
+      }
+    },
+    {
+      "name": "arabic-mojab-declined",
+      "type": "declined",
+      "senderId": "ثواني",
+      "raw": "تم رفض معاملة بطاقة موجب رقم XXXX7054 بمبلغ 19.68 USD لدى TIDECOMET ARCADE بتاريخ 28/09/2024 بسبب عدم كفاية الرصيد. الرصيد المتاح لديك هو 3.657 OMR.",
+      "expect": {
+        "status": "declined"
+      }
+    }
+  ]
+}

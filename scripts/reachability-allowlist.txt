@@ -1,0 +1,10 @@
+# Explicit allowlist for scripts/check-reachability.py.
+#
+# One SwiftUI View type name per line. A name here is PERMANENTLY exempt from the unreachable-view
+# ratchet (it never counts toward BASELINE, even if the checker can't find a construction site) — use
+# this ONLY for a surface that is genuinely deep-link-only or built via a mechanism the checker's plain
+# text search cannot see (runtime reflection, a string-keyed router table, etc. — see the LIMITS section
+# in check-reachability.py). Everything else belongs wired into a real navigation path, not here.
+#
+# Empty today: every current violation is a genuine gap, not a false positive — see
+# `scripts/check-reachability.py --list`.

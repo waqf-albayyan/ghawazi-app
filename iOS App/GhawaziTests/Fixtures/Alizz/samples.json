@@ -1,0 +1,45 @@
+{
+  "bankId": "alizz",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.4-alpha scaffold. These are NOT real Alizz Islamic Bank messages — they are invented to exercise AlizzTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-card-purchase",
+      "type": "debit",
+      "senderId": "Alizz",
+      "raw": "Alizz: Purchase of OMR 12.750 on card ending 5678 at AMAZON.AE on 18-06-2026 14:30. Available balance OMR 845.200",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 12750,
+        "currency": "OMR",
+        "accountRef": "5678",
+        "merchant": "AMAZON.AE",
+        "balanceMinor": 845200
+      }
+    },
+    {
+      "name": "credit-refund",
+      "type": "credit",
+      "senderId": "AlizzBank",
+      "raw": "Alizz: Credit of OMR 250.000 to card ending 5678 from REFUND on 19-06-2026 10:00. Available balance OMR 1,095.200",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 250000,
+        "currency": "OMR",
+        "accountRef": "5678",
+        "merchant": "REFUND",
+        "balanceMinor": 1095200
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "Alizz",
+      "raw": "Alizz: Balance for card ending 5678 is OMR 845.200 on 18-06-2026 14:30",
+      "expect": {
+        "accountRef": "5678",
+        "balanceMinor": 845200
+      }
+    }
+  ]
+}

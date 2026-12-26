@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(GHAWAZI_APP_GROUP)</string>
+	</array>
+	<!-- Budget and FX-target alerts (FXTargetAlertService, NotificationDecisionEngine) are the
+	     kind that are worthless late. This entitlement permits interruptionLevel = .timeSensitive,
+	     which breaks through Focus/Do Not Disturb. It is permission only: every notification stays
+	     at .active until the scheduling code sets the level explicitly. Use it sparingly —
+	     iOS surfaces a per-app toggle and users revoke over-users of it. -->
+	<key>com.apple.developer.usernotifications.time-sensitive</key>
+	<true/>
+	<!-- Default file-protection class for the app container (statements, parsed transactions,
+	     the local store). CompleteUntilFirstUserAuthentication, NOT Complete: the widget extension
+	     reads the shared group container on timeline reloads that occur while the device is
+	     locked, and NSFileProtectionComplete would make those reads fail with no error surface —
+	     the widget would just render stale or empty. Same class mahdhar settled on, for the same
+	     class of reason. -->
+	<key>com.apple.developer.default-data-protection</key>
+	<string>NSFileProtectionCompleteUntilFirstUserAuthentication</string>
+</dict>
+</plist>

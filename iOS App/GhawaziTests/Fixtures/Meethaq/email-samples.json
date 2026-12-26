@@ -1,0 +1,33 @@
+{
+  "bankId": "meethaq",
+  "synthetic": true,
+  "note": "Invented multiline wallet and named transfer credits with the shared sender domain.",
+  "samples": [
+    {
+      "name": "email-credit-wallet",
+      "type": "credit",
+      "senderId": "MeethaqNotifications@bankmuscat.com",
+      "raw": "Hello,\n\nYour account xxxx2359 with us has been credited by OMR 27.482 with value date 04/11/24.\nWallet reference: FIXTURE68392754\n\nKind regards,\nPayment Desk",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 27482,
+        "currency": "OMR",
+        "accountRef": "2359",
+        "merchant": "FIXTURE68392754"
+      }
+    },
+    {
+      "name": "email-credit-transfer",
+      "type": "credit",
+      "senderId": "MeethaqNotifications@bankmuscat.com",
+      "raw": "Hello,\n\nYour account xxxx7546 with us has been credited by OMR 13.608 with value date 05/09/24.\nTransfer Juniper Spool Studio\n\nKind regards,\nPayment Desk",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 13608,
+        "currency": "OMR",
+        "accountRef": "7546",
+        "merchant": "Juniper Spool Studio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "bankId": "sohar-international",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.5-alpha scaffold. These are NOT real Sohar International messages — they are invented to exercise SoharInternationalTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-atm-withdrawal",
+      "type": "debit",
+      "senderId": "Sohar",
+      "raw": "Sohar International: OMR 33.000 withdrawn from a/c 2233 at NBO ATM AL KHUWAIR on 18-Jun-2026 14:30. Avail Bal OMR 467.000",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 33000,
+        "currency": "OMR",
+        "accountRef": "2233",
+        "merchant": "NBO ATM AL KHUWAIR",
+        "balanceMinor": 467000
+      }
+    },
+    {
+      "name": "credit-payroll",
+      "type": "credit",
+      "senderId": "Sohar International",
+      "raw": "Sohar International: OMR 750.000 deposited to a/c 2233 from PAYROLL on 25-Jun-2026 09:00. Avail Bal OMR 1,217.000",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 750000,
+        "currency": "OMR",
+        "accountRef": "2233",
+        "merchant": "PAYROLL",
+        "balanceMinor": 1217000
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "Sohar",
+      "raw": "Sohar International: a/c 2233 current balance OMR 467.000 on 18-Jun-2026 14:30",
+      "expect": {
+        "accountRef": "2233",
+        "balanceMinor": 467000
+      }
+    }
+  ]
+}

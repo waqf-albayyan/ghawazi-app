@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  App Store privacy manifest for the GhawaziWidgets Home-Screen widget extension (AC-001..004).
+
+  The widget renders entirely from the App-Group snapshot the app writes — it has no network, no
+  SwiftData, no StoreKit, no telemetry. It collects NO data and performs NO tracking.
+
+  Required-reason APIs actually used by this target:
+    * NSPrivacyAccessedAPICategoryUserDefaults (CA92.1): WidgetSnapshotStore reads the App-Group
+      `UserDefaults` suite (the configured App Group) only to migrate/purge a legacy
+      cleartext snapshot.
+  No file-timestamp, disk-space, or boot-time required-reason APIs are used by this target, so none
+  are declared here (the file-timestamp reads live only in the main app's ReceiptImageStore).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

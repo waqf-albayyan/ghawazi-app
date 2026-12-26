@@ -1,0 +1,21 @@
+{
+  "bankId": "sohar-international",
+  "synthetic": true,
+  "note": "Invented Islamic savings debit with a masked account.",
+  "samples": [
+    {
+      "name": "islamic-saving-debit",
+      "type": "debit",
+      "senderId": "Bank sohar Islamic",
+      "raw": "Your Islamic saving A/C 23864#######71 has been debited OMR 15.683 on 22/04/2024 by Copper Finch Studio. Your available balance is OMR 70.953.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 15683,
+        "currency": "OMR",
+        "accountRef": "6471",
+        "merchant": "Copper Finch Studio",
+        "balanceMinor": 70953
+      }
+    }
+  ]
+}

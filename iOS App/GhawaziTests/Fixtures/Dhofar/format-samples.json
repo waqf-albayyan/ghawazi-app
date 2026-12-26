@@ -1,0 +1,47 @@
+{
+  "bankId": "bank-dhofar",
+  "synthetic": true,
+  "note": "Invented credits on different masked accounts and a USD card debit with an OMR balance.",
+  "samples": [
+    {
+      "name": "account-credit-1",
+      "type": "credit",
+      "senderId": "BankDhofar",
+      "raw": "Your account 6129XXX4935816 has been credited of OMR 6.497 on 20-07-2024. Available Balance is OMR 71.583.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 6497,
+        "currency": "OMR",
+        "accountRef": "5816",
+        "balanceMinor": 71583
+      }
+    },
+    {
+      "name": "account-credit-2",
+      "type": "credit",
+      "senderId": "BankDhofar",
+      "raw": "Your account 4018XXX6472983 has been credited of OMR 18.274 on 25-07-2024. Available Balance is OMR 56.984.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 18274,
+        "currency": "OMR",
+        "accountRef": "2983",
+        "balanceMinor": 56984
+      }
+    },
+    {
+      "name": "fx-debit-card",
+      "type": "debit",
+      "senderId": "BankDhofar",
+      "raw": "Debit Card no XX6924 has been used at Cloudspindle Press for USD 37.46 on 18-06-2024. Available Balance is OMR 62.589.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 3746,
+        "currency": "USD",
+        "accountRef": "6924",
+        "merchant": "Cloudspindle Press",
+        "balanceMinor": 62589
+      }
+    }
+  ]
+}

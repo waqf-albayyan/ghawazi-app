@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "note": "LP-5 — synthetic messages that structurally trip up a naive positional/salvage reader: a stray absurd-year reference before the real date (A-6), an unlabelled figure that coincides with itself as both amount and balance (P-09/ACC-33), a decline cue elsewhere in the message (not adjacent to the verb), an RTL currency-after-figure Arabic message with an institution mention, and a bank-free message where the institution is legitimately absent. Not real bank messages — invented to exercise iOS App/Ghawazi/Parsing/Layers/PositionalLayer.swift and SalvageLayer.swift structurally, independent of any one bank's template. Loaded by LayeredParserL3L4Tests.swift, not the per-bank harness in ParsingTests.swift.",
+  "samples": [
+    {
+      "name": "stray-absurd-year-reference-before-real-date",
+      "raw": "Ref 01-02-9999 OMR 5.000 debited from a/c 1234 on 15/06/2026",
+      "expectNil": false,
+      "expectDirection": "debit",
+      "expectAmountMinor": 5000,
+      "expectDateYear": 2026,
+      "expectDateMonth": 6,
+      "expectDateDay": 15
+    },
+    {
+      "name": "unlabelled-figure-repeated-as-amount-and-balance",
+      "raw": "OMR 30.000 debited, OMR 30.000 remaining",
+      "expectNil": false,
+      "expectDirection": "debit",
+      "expectAmountMinor": 30000,
+      "expectBalanceIsNil": true,
+      "expectMissingFields": ["balance"]
+    },
+    {
+      "name": "decline-cue-in-a-footer-not-adjacent-to-the-verb",
+      "raw": "debited OMR 5.000 from a/c 1234 on 01/01/2026. Your statement later shows this transaction was declined due to insufficient funds",
+      "expectNil": false,
+      "expectDirection": "debit",
+      "expectAmountMinor": 5000
+    },
+    {
+      "name": "rtl-currency-after-figure-with-arabic-institution",
+      "raw": "تم خصم 5.000 ر.ع من حسابك في بنك ظفار بتاريخ 01/01/2026",
+      "expectNil": false,
+      "expectDirection": "debit",
+      "expectAmountMinor": 5000,
+      "expectBankId": "bank-dhofar"
+    },
+    {
+      "name": "no-institution-anywhere-not-an-error",
+      "raw": "OMR 12.000 withdrawn from ATM on 02/02/2026",
+      "expectNil": false,
+      "expectDirection": "debit",
+      "expectAmountMinor": 12000,
+      "expectMissingFields": ["institution"]
+    },
+    {
+      "name": "clashing-secondary-direction-cues-yield-missing-direction",
+      "raw": "OMR 7.500 spent, salary deposit reference, on 03/03/2026",
+      "expectNil": false,
+      "expectDirectionIsNil": true,
+      "expectAmountMinor": 7500,
+      "expectMissingFields": ["direction"]
+    },
+    {
+      "name": "amount-unparseable-everything-else-clean",
+      "raw": "Salary credited to your account on 01/01/2026",
+      "expectNil": false,
+      "expectDirection": "credit",
+      "expectMissingFields": ["amount"]
+    }
+  ]
+}

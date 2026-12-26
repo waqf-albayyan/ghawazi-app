@@ -1,0 +1,211 @@
+# XcodeGen spec — the single source of truth for the Xcode project.
+# Regenerate the .xcodeproj with:  xcodegen generate   (see README).
+name: Ghawazi
+
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+# The shipping app and widget have no hosted service configuration.
+settings:
+  base:
+    GHAWAZI_BUNDLE_ID: org.example.ghawazi
+    GHAWAZI_APP_GROUP: group.$(GHAWAZI_BUNDLE_ID)
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2001"
+    CODE_SIGN_STYLE: Automatic          # Xcode-managed signing; team comes from DEVELOPMENT_TEAM below
+    # FB1-60 — the App Group entitlement requires provisioning, which needs a DEVELOPMENT_TEAM. Skip
+    # signing for SIMULATOR builds only so local builds/tests stay green without a team (the simulator
+    # runs unsigned apps); device + archive (Release) builds still sign normally and need the team + the
+    # App Group registered in the Apple Developer portal.
+    "CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]": "NO"
+    TARGETED_DEVICE_FAMILY: "1"   # iPhone-first
+  configs:
+    # SEC-269 — Release hardening: strip the shipped binary of symbols and emit the debug symbols to a
+    # SEPARATE .dSYM in the archive rather than embedding them in the .app. dwarf-with-dsym keeps the
+    # dSYM out of the bundle (it lives in the .xcarchive for symbolication), STRIP_INSTALLED_PRODUCT +
+    # DEPLOYMENT_POSTPROCESSING strip the installed product, and STRIP_STYLE non-global removes local
+    # symbol names. These match Apple's Release defaults and lock the intent so a regenerated project
+    # can't ship an unstripped, symbol-rich binary. (Bitcode is removed by Apple — nothing to disable.)
+    Release:
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      STRIP_INSTALLED_PRODUCT: "YES"
+      STRIP_STYLE: non-global
+      COPY_PHASE_STRIP: "NO"
+      DEPLOYMENT_POSTPROCESSING: "YES"
+
+targets:
+  Ghawazi:
+    type: application
+    platform: iOS
+    sources:
+      # AC-001..004 — the App Store privacy manifest lives at Ghawazi/PrivacyInfo.xcprivacy and is
+      # bundled into this target via this directory source (declares no-tracking, the collected data
+      # types, and the required-reason API usages: UserDefaults CA92.1 + file-timestamp C617.1).
+      - path: Ghawazi
+        # Exclude the impeccable tooling's gitignored scratch caches — they appear in multiple
+        # subfolders as identically-named hook.cache.json and otherwise collide in the app bundle
+        # ("Multiple commands produce …/hook.cache.json") and break the build.
+        excludes:
+          - ".impeccable/**"
+          - "**/.impeccable/**"
+      - path: ../comp/Services
+      - path: ../comp/UI
+      - path: ../comp/Referral
+    dependencies:
+      # FB1-60 — embed the Home-Screen widget extension in the app.
+      - target: GhawaziWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GHAWAZI_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Keep alternate icon asset names aligned with AppIconOption for saved selections.
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Spark AppIcon-SAR AppIcon-AED AppIcon-USD
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # FB1-60 — App Group so the app and the widget share the snapshot. The group id
+        # ($(GHAWAZI_APP_GROUP)) must also be registered on the App ID in the Apple Developer
+        # portal for device/TestFlight builds; simulator builds create the container locally.
+        CODE_SIGN_ENTITLEMENTS: Config/Ghawazi.entitlements
+        # Apple Developer Team ID for signing. Sourced from the environment so it never lands in git;
+        # set GHAWAZI_DEVELOPMENT_TEAM before `xcodegen generate` (locally or in CI). When unset it
+        # expands empty and Xcode falls back to interactive team selection. See docs/release.md.
+        DEVELOPMENT_TEAM: ${GHAWAZI_DEVELOPMENT_TEAM}
+    info:
+      path: Ghawazi/Info.plist
+      properties:
+        GhawaziAppGroup: $(GHAWAZI_APP_GROUP)
+        CFBundleDisplayName: Ghawazi
+        CFBundleDevelopmentRegion: en
+        # Drive the version from build settings (MARKETING_VERSION / CURRENT_PROJECT_VERSION).
+        # Without these XcodeGen defaults the generated Info.plist to a literal 1.0/1, which would ship
+        # the wrong version to TestFlight. The widget extension below must use the SAME values or the
+        # App Store embedded-binary version check fails.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ar]   # Arabic is first-class
+        # Required whenever LocalAuthentication may invoke Face ID. Without it iOS terminates the app the
+        # first time evaluatePolicy runs on a Face ID device — which is on cold launch when App Lock is
+        # enabled, hard-crashing the headline privacy control. (SEC#1)
+        NSFaceIDUsageDescription: Ghawazi uses Face ID to unlock your finances.
+        # Preserve the stricter certificate policy for the Ghawazi domain.
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            ghawazi.net:
+              NSIncludesSubdomains: true
+              NSRequiresCertificateTransparency: true
+        # S19 — required to add bill due dates to the user's calendar. The iOS 17 write-only key covers the
+        # EventKit `requestWriteOnlyAccessToEvents` path; the legacy key covers the pre-17 `requestAccess`
+        # path. Without the matching key iOS hard-crashes the app the instant the permission prompt fires.
+        NSCalendarsWriteOnlyAccessUsageDescription: Ghawazi adds your bill due dates to your calendar as reminders.
+        NSCalendarsUsageDescription: Ghawazi adds your bill due dates to your calendar as reminders.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # Portrait-only iPhone-first app that also runs on iPad: opt out of iPad multitasking so the
+        # single Portrait orientation is valid (App Store validation 90474 otherwise requires all 4).
+        UIRequiresFullScreen: true
+        # Export-compliance: the app uses only exempt encryption (HTTPS + Apple CryptoKit/AES for the
+        # local password-encrypted export, v0.10.3). Declaring false skips the per-upload compliance
+        # prompt on TestFlight. Re-confirm against current App Store guidance before public release.
+        ITSAppUsesNonExemptEncryption: false
+
+  # FB1-60 — Home-Screen widget extension. Renders entirely from the App Group snapshot the app writes
+  # (no SwiftData, no StoreKit). Shares the two snapshot files + the localized strings with the app.
+  GhawaziWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      # AC-001..004 — the widget's privacy manifest lives at GhawaziWidgets/PrivacyInfo.xcprivacy and
+      # is bundled via this directory source (no-tracking, no collected data, UserDefaults CA92.1 only
+      # for the App-Group snapshot migration).
+      - path: GhawaziWidgets
+        excludes:
+          - "Info.plist"
+      - path: Ghawazi/Widgets/WidgetSnapshot.swift
+      - path: Ghawazi/Widgets/WidgetSnapshotStore.swift
+      # U-1 (audit 2026-08-05) — reference the Resources DIRECTORY, not the two .lproj files directly.
+      #
+      # Listing `Ghawazi/Resources/{Base,ar}.lproj/Localizable.strings` individually made every build emit
+      # "the file reference for … is a member of multiple groups ("ar.lproj" and "Localizable.strings");
+      # this indicates a malformed project" — the only two warnings in an otherwise clean build. Cause:
+      # the app target's `- path: Ghawazi` directory scan folds the .lproj pair into a single Xcode
+      # VARIANT GROUP named `Localizable.strings`, while these per-file paths created second references
+      # under plain `Base.lproj`/`ar.lproj` groups. Same files, two group identities.
+      #
+      # Pointing at the directory lets XcodeGen build the same variant group for both targets, so the
+      # references coincide. `excludes` keeps the widget's payload identical to before: it gets ONLY the
+      # localized strings, not the app's asset catalog or the preview-only seed data.
+      - path: Ghawazi/Resources
+        excludes:
+          - "Assets.xcassets"
+          - "SampleData.swift"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GHAWAZI_BUNDLE_ID).widgets
+        CODE_SIGN_ENTITLEMENTS: Config/GhawaziWidgets.entitlements
+        DEVELOPMENT_TEAM: ${GHAWAZI_DEVELOPMENT_TEAM}
+    # Let XcodeGen generate the extension Info.plist so the standard keys (CFBundleIdentifier =
+    # $(PRODUCT_BUNDLE_IDENTIFIER), executable, version) are injected — a hand-written plist without
+    # CFBundleIdentifier makes the embedded-binary prefix check fail.
+    info:
+      path: GhawaziWidgets/Info.plist
+      properties:
+        GhawaziAppGroup: $(GHAWAZI_APP_GROUP)
+        CFBundleDisplayName: Ghawazi
+        CFBundleDevelopmentRegion: en
+        # Must match the app target's version (App Store rejects embedded extensions whose
+        # CFBundleShortVersionString / CFBundleVersion differ from the host app's).
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ar]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  GhawaziTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GhawaziTests
+        # Keep fixtures out of the directory scan so repeated JSON basenames are never flattened.
+        excludes:
+          - "Fixtures"
+          - "Fixtures/**"
+      # Xcode Cloud can run this bundle on a worker without the source checkout.
+      - path: GhawaziTests/Fixtures
+        type: folder
+        buildPhase: resources
+      # Copy the current app source for the reset-defaults assertion without compiling it into tests.
+      - path: ../comp/UI/Settings/SettingsHubView.swift
+        buildPhase:
+          copyFiles:
+            destination: resources
+            subpath: SourceChecks
+      # comp pilot unit tests (branch `comp`). Compiled from ../comp/Tests into the test target.
+      - path: ../comp/Tests
+    dependencies:
+      - target: Ghawazi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GHAWAZI_BUNDLE_ID).tests
+        # Unit-test bundles have no info: block, so Xcode must synthesize the Info.plist itself.
+        # Without this the test target fails to code sign ("target does not have an Info.plist file").
+        GENERATE_INFOPLIST_FILE: "YES"
+
+schemes:
+  Ghawazi:
+    build:
+      targets:
+        Ghawazi: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - GhawaziTests
+    archive:
+      config: Release

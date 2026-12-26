@@ -1,0 +1,130 @@
+{
+  "bankId": "bank-nizwa",
+  "synthetic": true,
+  "note": "Invented Arabic credits and English bank alerts. Includes dated debits, dateless credits, and download footer noise.",
+  "samples": [
+    {
+      "name": "arabic-credit-transfer-in",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم إيداع ر.ع 32.174 في حساب رقم 748 ##### 32596 من مشروع النجمة الورقية. الرصيد المتوفر هو 47.193 ر.ع.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 32174,
+        "currency": "OMR",
+        "accountRef": "2596",
+        "balanceMinor": 47193
+      }
+    },
+    {
+      "name": "arabic-credit-internal",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم إيداع 5.248 ر.ع في حساب رقم 619 ##### 41738 من Salma Quillbrook. الرقم المرجعي FICT54831. الرصيد المتوفر هو 69.513 ر.ع.\nحمّل التطبيق من هنا: https://nizwa-fixture.invalid/app",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 5248,
+        "currency": "OMR",
+        "accountRef": "1738",
+        "merchant": "Salma Quillbrook",
+        "balanceMinor": 69513
+      }
+    },
+    {
+      "name": "arabic-credit-cdm",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم الإيداع 42.683 ر.ع في حساب رقم 842######597 عن طريق جهاز الإيداع النقدي. الرقم المرجعي هو FICT64275. الرصيد المتوفر هو 95.317 ر.ع.\nحمّل التطبيق من هنا: https://nizwa-fixture.invalid/app",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 42683,
+        "currency": "OMR",
+        "balanceMinor": 95317
+      }
+    },
+    {
+      "name": "arabic-salary",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم إيداع راتبك الشهري 276.419 ر.ع. الرصيد المتوفر هو 903.741 ر.ع.\nحمّل التطبيق من هنا: https://nizwa-fixture.invalid/app",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 276419,
+        "currency": "OMR",
+        "balanceMinor": 903741
+      }
+    },
+    {
+      "name": "arabic-local-transfer",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "تم إيداع ر.ع 67.238 في حساب رقم 392#####80415 من حساب محلي. الرصيد المتوفر هو 151.366 ر.ع.\nحمّل التطبيق من هنا: https://nizwa-fixture.invalid/app",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 67238,
+        "currency": "OMR",
+        "accountRef": "0415",
+        "balanceMinor": 151366
+      }
+    },
+    {
+      "name": "english-debit-acc",
+      "type": "debit",
+      "senderId": "نزوى  - بطاقة مال",
+      "raw": "OMR 8.314 has been debited from your ACC at Quill Pebble Cafe on 14-Nov , 06:25:44. Available Balance is OMR 45.796.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 8314,
+        "currency": "OMR",
+        "balanceMinor": 45796
+      }
+    },
+    {
+      "name": "english-wallet-topup",
+      "type": "debit",
+      "senderId": "نزوى",
+      "raw": "OMR 68.483 has been debited from your ACC at Pocket Kestrel Wallet on 23-Apr , 09:51:08. Available Balance is OMR 17.426.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 68483,
+        "currency": "OMR",
+        "balanceMinor": 17426
+      }
+    },
+    {
+      "name": "english-salary",
+      "type": "credit",
+      "senderId": "نزوى",
+      "raw": "Monthly Salary of OMR 338.647 credited to A/C 58396######241. Available Balance is OMR 475.310.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 338647,
+        "currency": "OMR",
+        "accountRef": "6241",
+        "balanceMinor": 475310
+      }
+    },
+    {
+      "name": "english-payment-reference",
+      "type": "credit",
+      "senderId": "BANK NIZWA",
+      "raw": "A payment with reference FICT518493 of 17.326 OMR was credited to your account.",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 17326,
+        "currency": "OMR"
+      }
+    },
+    {
+      "name": "english-mobile-payment",
+      "type": "debit",
+      "senderId": "BANK NIZWA",
+      "raw": "Your mobile payment for Moonlace Workshop was accepted for OMR 32 on 2024-08-18 11:24.",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 32000,
+        "currency": "OMR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "bankId": "bank-dhofar",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.4-alpha scaffold. These are NOT real Bank Dhofar messages — they are invented to exercise DhofarTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-card-purchase",
+      "type": "debit",
+      "senderId": "BankDhofar",
+      "raw": "Bank Dhofar: Card XXXX7890 was debited with OMR 42.300 at SHELL STATION on 18/06/2026 08:20. Avbl Bal OMR 980.000",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 42300,
+        "currency": "OMR",
+        "accountRef": "7890",
+        "merchant": "SHELL STATION",
+        "balanceMinor": 980000
+      }
+    },
+    {
+      "name": "credit-salary",
+      "type": "credit",
+      "senderId": "Bank Dhofar",
+      "raw": "Bank Dhofar: Card XXXX7890 was credited with OMR 1,200.000 from EMPLOYER on 25/06/2026 09:15. Avbl Bal OMR 2,180.000",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 1200000,
+        "currency": "OMR",
+        "accountRef": "7890",
+        "merchant": "EMPLOYER",
+        "balanceMinor": 2180000
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "BankDhofar",
+      "raw": "Bank Dhofar: Card XXXX7890 available balance OMR 980.000 on 18/06/2026 08:20",
+      "expect": {
+        "accountRef": "7890",
+        "balanceMinor": 980000
+      }
+    }
+  ]
+}

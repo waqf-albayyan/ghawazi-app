@@ -1,0 +1,45 @@
+{
+  "bankId": "bank-nizwa",
+  "synthetic": true,
+  "note": "SYNTHETIC placeholder samples for the v0.2.4-alpha scaffold. These are NOT real Bank Nizwa messages — they are invented to exercise BankNizwaTemplate. Replace with redacted REAL samples in v0.0.3-alpha and re-tune the template's regex to match.",
+  "samples": [
+    {
+      "name": "debit-card-purchase",
+      "type": "debit",
+      "senderId": "BankNizwa",
+      "raw": "Bank Nizwa: OMR 15.000 spent via card *3456 at CARREFOUR on 18.06.2026 17:15. Avail bal OMR 220.500",
+      "expect": {
+        "direction": "debit",
+        "amountMinor": 15000,
+        "currency": "OMR",
+        "accountRef": "3456",
+        "merchant": "CARREFOUR",
+        "balanceMinor": 220500
+      }
+    },
+    {
+      "name": "credit-transfer",
+      "type": "credit",
+      "senderId": "BankNizwa",
+      "raw": "Bank Nizwa: OMR 500.000 received in card *3456 from TRANSFER on 20.06.2026 11:00. Avail bal OMR 720.500",
+      "expect": {
+        "direction": "credit",
+        "amountMinor": 500000,
+        "currency": "OMR",
+        "accountRef": "3456",
+        "merchant": "TRANSFER",
+        "balanceMinor": 720500
+      }
+    },
+    {
+      "name": "balance-enquiry",
+      "type": "balance",
+      "senderId": "Bank Nizwa",
+      "raw": "Bank Nizwa: Card *3456 balance OMR 220.500 on 18.06.2026 17:15",
+      "expect": {
+        "accountRef": "3456",
+        "balanceMinor": 220500
+      }
+    }
+  ]
+}

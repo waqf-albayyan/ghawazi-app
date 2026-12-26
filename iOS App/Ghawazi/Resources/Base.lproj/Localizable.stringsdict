@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld selected</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld selected</string>
+			<key>other</key>
+			<string>%lld selected</string>
+		</dict>
+	</dict>
+	<key>%lld transactions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld transaction</string>
+			<key>other</key>
+			<string>%lld transactions</string>
+		</dict>
+	</dict>
+	<key>Import %lld transactions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Import %lld transaction</string>
+			<key>other</key>
+			<string>Import %lld transactions</string>
+		</dict>
+	</dict>
+	<key>%lld days left in your free trial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld day left in your free trial</string>
+			<key>other</key>
+			<string>%lld days left in your free trial</string>
+		</dict>
+	</dict>
+	<key>Enter a valid amount (up to %lld decimals).</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Enter a valid amount (up to %lld decimals).</string>
+			<key>other</key>
+			<string>Enter a valid amount (up to %lld decimals).</string>
+		</dict>
+	</dict>
+	<key>Months of expenses: %lld</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Months of expenses: %lld</string>
+			<key>other</key>
+			<string>Months of expenses: %lld</string>
+		</dict>
+	</dict>
+	<key>%lld% there</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld% there</string>
+			<key>other</key>
+			<string>%lld% there</string>
+		</dict>
+	</dict>
+	<key>Cleared in month %lld</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cleared in month %lld</string>
+			<key>other</key>
+			<string>Cleared in month %lld</string>
+		</dict>
+	</dict>
+	<key>%lld months from now</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld months from now</string>
+			<key>other</key>
+			<string>%lld months from now</string>
+		</dict>
+	</dict>
+	<key>Payment %lld</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Payment %lld</string>
+			<key>other</key>
+			<string>Payment %lld</string>
+		</dict>
+	</dict>
+	<key>Due in %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Due in %lld days</string>
+			<key>other</key>
+			<string>Due in %lld days</string>
+		</dict>
+	</dict>
+	<key>%lld days of runway left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld days of runway left</string>
+			<key>other</key>
+			<string>%lld days of runway left</string>
+		</dict>
+	</dict>
+	<key>%lld months</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld months</string>
+			<key>other</key>
+			<string>%lld months</string>
+		</dict>
+	</dict>
+	<key>You spent on %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>You spent on %lld days</string>
+			<key>other</key>
+			<string>You spent on %lld days</string>
+		</dict>
+	</dict>
+	<key>%lld days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld days left</string>
+			<key>other</key>
+			<string>%lld days left</string>
+		</dict>
+	</dict>
+	<key>%lld payments in %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld payments in %@</string>
+			<key>other</key>
+			<string>%lld payments in %@</string>
+		</dict>
+	</dict>
+	<key>%@ (%lld)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%@ (%lld)</string>
+			<key>other</key>
+			<string>%@ (%lld)</string>
+		</dict>
+	</dict>
+	<key>Set a PIN of at least %lld digits to unlock Ghawazi.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Set a PIN of at least %lld digits to unlock Ghawazi.</string>
+			<key>other</key>
+			<string>Set a PIN of at least %lld digits to unlock Ghawazi.</string>
+		</dict>
+	</dict>
+	<key>toast.deleted.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Deleted no transactions</string>
+			<key>one</key>
+			<string>Deleted 1 transaction</string>
+			<key>two</key>
+			<string>Deleted 2 transactions</string>
+			<key>few</key>
+			<string>Deleted %lld transactions</string>
+			<key>many</key>
+			<string>Deleted %lld transactions</string>
+			<key>other</key>
+			<string>Deleted %lld transactions</string>
+		</dict>
+	</dict>
+	<key>%lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld days</string>
+			<key>one</key>
+			<string>%lld day</string>
+			<key>two</key>
+			<string>%lld days</string>
+			<key>few</key>
+			<string>%lld days</string>
+			<key>many</key>
+			<string>%lld days</string>
+			<key>other</key>
+			<string>%lld days</string>
+		</dict>
+	</dict>
+	<key>%lld people</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld people</string>
+			<key>one</key>
+			<string>%lld person</string>
+			<key>two</key>
+			<string>%lld people</string>
+			<key>few</key>
+			<string>%lld people</string>
+			<key>many</key>
+			<string>%lld people</string>
+			<key>other</key>
+			<string>%lld people</string>
+		</dict>
+	</dict>
+	<key>%lld to review</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Nothing to review</string>
+			<key>one</key>
+			<string>%lld to review</string>
+			<key>two</key>
+			<string>%lld to review</string>
+			<key>few</key>
+			<string>%lld to review</string>
+			<key>many</key>
+			<string>%lld to review</string>
+			<key>other</key>
+			<string>%lld to review</string>
+		</dict>
+	</dict>
+	<key>Due in the next %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Due in the next %lld days</string>
+			<key>one</key>
+			<string>Due in the next day</string>
+			<key>two</key>
+			<string>Due in the next 2 days</string>
+			<key>few</key>
+			<string>Due in the next %lld days</string>
+			<key>many</key>
+			<string>Due in the next %lld days</string>
+			<key>other</key>
+			<string>Due in the next %lld days</string>
+		</dict>
+	</dict>
+	<key>%lld active in %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld active in %@</string>
+			<key>one</key>
+			<string>%lld active in %@</string>
+			<key>two</key>
+			<string>%lld active in %@</string>
+			<key>few</key>
+			<string>%lld active in %@</string>
+			<key>many</key>
+			<string>%lld active in %@</string>
+			<key>other</key>
+			<string>%lld active in %@</string>
+		</dict>
+	</dict>
+	<key>%lld percent</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld percent</string>
+			<key>one</key>
+			<string>%lld percent</string>
+			<key>two</key>
+			<string>%lld percent</string>
+			<key>few</key>
+			<string>%lld percent</string>
+			<key>many</key>
+			<string>%lld percent</string>
+			<key>other</key>
+			<string>%lld percent</string>
+		</dict>
+	</dict>
+	<key>Recategorized %lld transactions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Recategorized no transactions</string>
+			<key>one</key>
+			<string>Recategorized 1 transaction</string>
+			<key>two</key>
+			<string>Recategorized 2 transactions</string>
+			<key>few</key>
+			<string>Recategorized %lld transactions</string>
+			<key>many</key>
+			<string>Recategorized %lld transactions</string>
+			<key>other</key>
+			<string>Recategorized %lld transactions</string>
+		</dict>
+	</dict>
+	<key>Show all %lld transactions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Show all %lld transactions</string>
+			<key>one</key>
+			<string>Show the 1 transaction</string>
+			<key>two</key>
+			<string>Show both transactions</string>
+			<key>few</key>
+			<string>Show all %lld transactions</string>
+			<key>many</key>
+			<string>Show all %lld transactions</string>
+			<key>other</key>
+			<string>Show all %lld transactions</string>
+		</dict>
+	</dict>
+	<key>Load %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>Load more</string>
+			<key>one</key>
+			<string>Load 1 more</string>
+			<key>two</key>
+			<string>Load 2 more</string>
+			<key>few</key>
+			<string>Load %lld more</string>
+			<key>many</key>
+			<string>Load %lld more</string>
+			<key>other</key>
+			<string>Load %lld more</string>
+		</dict>
+	</dict>
+	<key>%lld other currencies not shown</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>No other currencies</string>
+			<key>one</key>
+			<string>%lld other currency not shown</string>
+			<key>two</key>
+			<string>%lld other currencies not shown</string>
+			<key>few</key>
+			<string>%lld other currencies not shown</string>
+			<key>many</key>
+			<string>%lld other currencies not shown</string>
+			<key>other</key>
+			<string>%lld other currencies not shown</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
